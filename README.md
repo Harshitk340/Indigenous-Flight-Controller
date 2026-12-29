@@ -11,6 +11,6 @@ Always obtain the latest development branch before editing, commit changes with 
 
 This repository is public. Never commit API tokens, private keys, credentials, restricted project material, or personal information. Keep build outputs and local secrets outside Git.
 
-Windows PC setup and the synchronization script are maintained on the development branch. ChatGPT can update this repository during authorized project tasks; it does not automatically monitor all chats or files stored outside the repository.
+Windows PC setup and the synchronization script are maintained on the development branch. The repository is the central source of truth; files stored outside the working directory are not monitored automatically.
 
 No flight firmware is included in this initial repository setup.

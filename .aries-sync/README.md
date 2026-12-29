@@ -32,6 +32,6 @@ The sync script fetches remote commits, commits staged local work, rebases onto 
 
 Check Task Scheduler (ARIES-Flight-Controller-Sync) and .git/aries-sync.log for status. Run Sync.ps1 manually to test it. To pause, disable the scheduled task in Task Scheduler. To change the interval, delete that named task and reinstall it with the desired -Minutes value.
 
-## ChatGPT
+## Remote repository changes
 
-Use the connected GitHub repository on development for each flight-controller task and have ChatGPT commit the completed changes. The local task pulls those commits. Unrelated chats and local files outside the working directory are not monitored.
+Commit project changes to development. The local task retrieves those commits; files outside the working directory are not monitored.
