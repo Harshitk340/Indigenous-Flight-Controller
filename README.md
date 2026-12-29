@@ -13,4 +13,6 @@ This repository is public. Never commit API tokens, private keys, credentials, r
 
 Windows PC setup and the synchronization script are maintained on the development branch. The repository is the central source of truth; files stored outside the working directory are not monitored automatically.
 
-No flight firmware is included in this initial repository setup.
+## Firmware
+
+The development branch contains standalone ARIES v3 sensor and MAVLink bench-test sketches. See the [firmware index](firmware/README.md) for the development sequence, dependencies, and limitations. These experiments are not flight-ready firmware.
