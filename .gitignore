@@ -1,0 +1,44 @@
+# Private data and credentials
+.env
+.env.*
+!.env.example
+secrets/
+private/
+credentials/
+*secrets.h
+secrets.hpp
+credentials.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.jks
+*.keystore
+id_rsa
+id_ed25519
+# Typical firmware build outputs
+build/
+out/
+dist/
+.pio/
+.arduino/
+.cache/
+__pycache__/
+*.pyc
+*.o
+*.obj
+*.elf
+*.hex
+*.bin
+*.map
+*.log
+# Editor and system local files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.tmp
+*.bak
+~$*
