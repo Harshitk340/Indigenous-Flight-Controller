@@ -13,7 +13,7 @@
     - Collects min/max for X, Y and Z over 60 seconds.
     - Computes per-axis hard-iron offsets.
     - Computes first-order per-axis scale correction.
-    - Prints corrected field values and an unaligned XY-plane angle.
+    - Prints corrected field values and both the sensor angle and provisional clockwise heading.
 
   IMPORTANT:
     This is a bench calibration utility, not a flight-ready compass driver.
@@ -176,6 +176,11 @@ bool calculateCalibration() {
   return true;
 }
 
+// Reported puck orientation: sensor XY angle is 270 degrees at north.
+float levelHeading(float angleDeg) {
+  return fmodf(270.0f - angleDeg + 360.0f, 360.0f);
+}
+
 void setup() {
   Serial.begin(115200);
   delay(1200);
@@ -258,6 +263,10 @@ void loop() {
   float correctedY = ((float)y - offsetY) * scaleY;
   float correctedZ = ((float)z - offsetZ) * scaleZ;
 
+  if (correctedX == 0.0f && correctedY == 0.0f) {
+    Serial.println("Heading unavailable: zero horizontal field.");
+    return;
+  }
   float sensorPlaneAngle = atan2f(correctedY, correctedX) * 180.0f / PI;
   if (sensorPlaneAngle < 0.0f) sensorPlaneAngle += 360.0f;
 
@@ -269,5 +278,8 @@ void loop() {
   Serial.print(" | Z: "); Serial.print(correctedZ, 1);
   Serial.print(" | XY sensor angle: ");
   Serial.print(sensorPlaneAngle, 1);
+  Serial.print(" deg | Provisional level heading: ");
+  float heading = levelHeading(sensorPlaneAngle);
+  Serial.print(heading >= 359.95f ? 0.0f : heading, 1);
   Serial.println(" deg");
 }
